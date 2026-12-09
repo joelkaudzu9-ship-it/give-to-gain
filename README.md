@@ -21,7 +21,8 @@ Tabs to filter by event (Premed Welcoming Function / Conversations That Count) a
 
 ## Before going live — checklist
 
-- Update the hero badge text in `index.html` (`hero-badge`) with the real dates for this campaign.
+- Once the Finale Dinner date is confirmed, add it to the hero text in `index.html` (it currently says "April 2027").
+- Replace the four giving examples (K2,000 to K50,000) in `index.html` with real costs if you have them.
 - Update the account names and numbers in the "Send Your Gift Here" section if they changed.
 - If the site is not at `give-to-gain.netlify.app`, update the `og:image` and `twitter:image` URLs in `index.html`.
 
@@ -34,7 +35,7 @@ Push to GitHub and deploy with Netlify (drag the folder onto Netlify Drop), GitH
 ```
 index.html        page markup
 css/style.css     all styles
-js/main.js        particles, scroll effects, giving prompts, copy buttons, share
+js/main.js        menu, giving prompts, copy buttons, share
 js/content.js     YOUR CONTENT: testimonies, impact, videos, photos
 js/stories.js     renders the stories section and the video/photo viewer
 sw.js             offline fallback service worker
