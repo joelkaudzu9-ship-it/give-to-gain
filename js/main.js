@@ -4,183 +4,16 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initParticles();
-    initRevealAnimations();
     initNavScroll();
     initMobileMenu();
     initBackToTop();
-    initScrollDownButton();
     initAmountInteraction();
     initShareButtons();
     initCopyButtons();
     initSmoothScroll();
-    initHeroParallax();
-    initHeroBackground();
     registerServiceWorker();
     logBrand();
 });
-
-/* ============================================
-   PARTICLE SYSTEM (EMBER EFFECT)
-   ============================================ */
-function initParticles() {
-    const canvas = document.getElementById('particleCanvas');
-    if (!canvas) return;
-
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        canvas.style.display = 'none';
-        return;
-    }
-
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animationId;
-    let mouseX = -1000;
-    let mouseY = -1000;
-    let isRunning = true;
-
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-
-    resize();
-    window.addEventListener('resize', () => {
-        resize();
-        adjustParticleCount();
-    });
-
-    function getParticleCount() {
-        const width = window.innerWidth;
-        if (width < 480) return 25;
-        if (width < 768) return 40;
-        if (width < 1200) return 60;
-        return 80;
-    }
-
-    function adjustParticleCount() {
-        const target = getParticleCount();
-        while (particles.length < target) {
-            particles.push(new Particle());
-        }
-        while (particles.length > target) {
-            particles.pop();
-        }
-    }
-
-    class Particle {
-        constructor() {
-            this.reset(true);
-        }
-
-        reset(initial = false) {
-            this.x = Math.random() * canvas.width;
-            this.y = initial ? Math.random() * canvas.height : canvas.height + Math.random() * 200;
-            this.size = Math.random() * 2.5 + 0.5;
-            this.speedY = -(Math.random() * 0.6 + 0.15);
-            this.speedX = (Math.random() - 0.5) * 0.3;
-            this.opacity = Math.random() * 0.5 + 0.1;
-            this.life = 1;
-            this.decay = Math.random() * 0.0015 + 0.0005;
-            this.hue = Math.random() > 0.5 ? '249, 115, 22' : '250, 204, 21';
-            this.wobble = Math.random() * 0.02;
-            this.wobbleSpeed = Math.random() * 0.02 + 0.01;
-            this.wobbleOffset = Math.random() * Math.PI * 2;
-        }
-
-        update() {
-            this.y += this.speedY;
-            this.x += this.speedX + Math.sin(Date.now() * this.wobbleSpeed + this.wobbleOffset) * this.wobble;
-
-            const dx = mouseX - this.x;
-            const dy = mouseY - this.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 200) {
-                const force = (200 - dist) / 200;
-                this.x += dx * force * 0.001;
-                this.y += dy * force * 0.001;
-            }
-
-            this.life -= this.decay;
-
-            if (this.life <= 0 || this.y < -50 || this.x < -50 || this.x > canvas.width + 50) {
-                this.reset();
-            }
-        }
-
-        draw(ctx) {
-            const alpha = this.opacity * this.life;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${this.hue}, ${alpha})`;
-            ctx.fill();
-
-            if (this.size > 1.5) {
-                const gradient = ctx.createRadialGradient(
-                    this.x, this.y, this.size * 0.5,
-                    this.x, this.y, this.size * 3
-                );
-                gradient.addColorStop(0, `rgba(${this.hue}, ${alpha * 0.3})`);
-                gradient.addColorStop(1, `rgba(${this.hue}, 0)`);
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-                ctx.fillStyle = gradient;
-                ctx.fill();
-            }
-        }
-    }
-
-    const particleCount = getParticleCount();
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    }, { passive: true });
-
-    document.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-            mouseX = e.touches[0].clientX;
-            mouseY = e.touches[0].clientY;
-        }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-        mouseX = -1000;
-        mouseY = -1000;
-    });
-
-    function animate() {
-        if (!isRunning) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            p.update();
-            p.draw(ctx);
-        });
-        animationId = requestAnimationFrame(animate);
-    }
-
-    animationId = requestAnimationFrame(animate);
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            isRunning = false;
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-                animationId = null;
-            }
-        } else {
-            isRunning = true;
-            if (!animationId) {
-                animationId = requestAnimationFrame(animate);
-            }
-            mouseX = -1000;
-            mouseY = -1000;
-        }
-    });
-}
 
 /* ============================================
    REVEAL ON SCROLL
@@ -324,42 +157,6 @@ function initBackToTop() {
 
     btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-}
-
-/* ============================================
-   SCROLL DOWN BUTTON (HERO)
-   ============================================ */
-function initScrollDownButton() {
-    const btn = document.getElementById('scrollDownBtn');
-    if (!btn) return;
-
-    let ticking = false;
-
-    function updateVisibility() {
-        if (window.scrollY > 200) {
-            btn.classList.add('hidden');
-        } else {
-            btn.classList.remove('hidden');
-        }
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(updateVisibility);
-            ticking = true;
-        }
-    }, { passive: true });
-
-    btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.querySelector('#need');
-        if (target) {
-            const navHeight = document.getElementById('navbar')?.offsetHeight || 64;
-            const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-        }
     });
 }
 
@@ -549,76 +346,6 @@ function initSmoothScroll() {
         });
     });
 }
-
-/* ============================================
-   HERO PARALLAX (SMOOTH, NO JITTER)
-   ============================================ */
-function initHeroParallax() {
-    const heroContent = document.querySelector('.hero-content');
-    const heroSection = document.querySelector('.hero');
-    if (!heroContent || !heroSection) return;
-
-    let ticking = false;
-
-    function updateParallax() {
-        const scrollY = window.scrollY;
-        const heroHeight = heroSection.offsetHeight;
-
-        {
-            const progress = Math.min(scrollY / heroHeight, 1);
-            const opacity = 1 - progress * 1.2;
-            const translateY = scrollY * 0.2;
-            heroContent.style.opacity = Math.max(0, opacity);
-            heroContent.style.transform = `translateY(${translateY}px)`;
-            heroContent.style.pointerEvents = scrollY > heroHeight * 0.5 ? 'none' : 'auto';
-        }
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(updateParallax);
-            ticking = true;
-        }
-    }, { passive: true });
-}
-
-/* ============================================
-   HERO BACKGROUND IMAGE (PARALLAX FADE)
-   ============================================ */
-function initHeroBackground() {
-    const bgImage = document.getElementById('heroBgImage');
-    if (!bgImage) return;
-
-    // Set the background image
-    // Replace this URL with your actual image path
-    bgImage.style.backgroundImage = `url('assets/hero-bg.jpg')`;
-
-    // If the image doesn't exist, hide the element gracefully
-    const testImg = new Image();
-    testImg.onerror = () => {
-        bgImage.style.display = 'none';
-    };
-    testImg.src = 'assets/hero-bg.jpg';
-
-    let ticking = false;
-
-    function updateBgParallax() {
-        const scrollY = window.scrollY;
-        bgImage.style.transform = `translateY(${scrollY * 0.15}px)`;
-        const opacity = Math.max(0, 0.08 - scrollY / 8000);
-        bgImage.style.opacity = opacity;
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(updateBgParallax);
-            ticking = true;
-        }
-    }, { passive: true });
-}
-
 
 /* ============================================
    SHARE & INVITE BUTTONS

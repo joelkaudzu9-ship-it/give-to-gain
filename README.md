@@ -38,14 +38,16 @@ js/main.js        particles, scroll effects, giving prompts, copy buttons, share
 js/content.js     YOUR CONTENT: testimonies, impact, videos, photos
 js/stories.js     renders the stories section and the video/photo viewer
 sw.js             offline fallback service worker
-assets/           logo, hero and social images; gallery/ and videos/ for your media
+assets/           logo, share image (og-gala.jpg), fonts; gallery/ and videos/ for your media
 ```
 
 ## Design system
 
-- Background: deep charcoal (#0a0a0f to #14141a)
-- Accent: flame gradient (#F97316, #EF4444, #FACC15), from the KUHeS Church logo
-- Type: Inter (body) and Playfair Display (headings)
+Candlelit gala, built for the Finale Dinner.
+
+- Colours: wine #4A0F1E and #2E0912, ivory #FBF8F3, candle gold #D9A93F, ink #2A1418
+- Type: Bodoni Moda (headings) and Hanken Grotesk (body), self-hosted in `assets/fonts/` (SIL Open Font License), so the site loads no third-party fonts
+- The hero clock animates once on load; the hands sweep to closing time. It is switched off for visitors who prefer reduced motion
 
 ## Philosophy
 

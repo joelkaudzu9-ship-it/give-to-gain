@@ -3,172 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Give to Gain — KUHeS Church. Help us give our final-year students a farewell they will never forget: the KUHeS Church Finale Dinner.">
-    
+    <meta name="description" content="Help us give our final-year students a farewell they will never forget: the KUHeS Church Finale Dinner, April 2027.">
+
     <!-- Open Graph / Social Preview -->
-    <meta property="og:title" content="Give to Gain — KUHeS Church">
-    <meta property="og:description" content="A farewell dinner for our final-year students. Give what lifts your heart.">
+    <meta property="og:title" content="Give to Gain — KUHeS Church Finale Dinner">
+    <meta property="og:description" content="Our finalists are clocking out. Help us send them off with a dinner they will remember.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://give-to-gain.netlify.app/">
-    <meta property="og:image" content="https://give-to-gain.netlify.app/assets/og-finale.jpg">
+    <meta property="og:image" content="https://give-to-gain.netlify.app/assets/og-gala.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Give to Gain - KUHeS Church campaign">
+    <meta property="og:image:alt" content="Give to Gain: KUHeS Church Finale Dinner">
     <meta property="og:site_name" content="KUHeS Church">
     <meta property="og:locale" content="en_MW">
-    
-    <!-- Twitter Card -->
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Give to Gain — KUHeS Church">
-    <meta name="twitter:description" content="A farewell dinner for our final-year students. Give what lifts your heart.">
-    <meta name="twitter:image" content="https://give-to-gain.netlify.app/assets/og-finale.jpg">
-    <meta name="twitter:image:alt" content="Give to Gain - KUHeS Church campaign">
-    
-    <meta name="theme-color" content="#0f0f14">
-    <title>Give to Gain | KUHeS Church</title>
+    <meta name="twitter:title" content="Give to Gain — KUHeS Church Finale Dinner">
+    <meta name="twitter:description" content="Our finalists are clocking out. Help us send them off with a dinner they will remember.">
+    <meta name="twitter:image" content="https://give-to-gain.netlify.app/assets/og-gala.jpg">
+    <meta name="twitter:image:alt" content="Give to Gain: KUHeS Church Finale Dinner">
+
+    <meta name="theme-color" content="#4A0F1E">
+    <title>Give to Gain | KUHeS Church Finale Dinner</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="assets/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Particle Canvas -->
-    <canvas id="particleCanvas" aria-hidden="true"></canvas>
-
-    <!-- Hero Background Image (faded) -->
-    <div class="hero-bg-image" id="heroBgImage"></div>
-
     <!-- Navigation -->
     <nav class="nav" id="navbar">
         <div class="nav-inner">
-            <a href="#hero" class="nav-logo">
-                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img" width="40" height="40">
+            <a href="#hero" class="nav-logo" aria-label="Give to Gain, home">
+                <img src="assets/logo.png" alt="" class="logo-img" width="40" height="40">
+                <span class="nav-wordmark">Give to Gain</span>
             </a>
             <div class="nav-links" id="navLinks">
-                <a href="#need">The Need</a>
-                <a href="#stories" data-needs-stories hidden>Stories</a>
+                <a href="#need">The dinner</a>
+                <a href="#stories" data-needs-stories hidden>Last semester</a>
                 <a href="#give">Give</a>
                 <a href="#details">Send</a>
-                <a href="#promise">Promise</a>
+                <a href="#promise">Why give</a>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
     <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
 
-    <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 15l-6-6-6 6"/>
-        </svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
     </button>
 
-    <!-- Scroll Down Button (Hero) -->
-    <a href="#need" class="scroll-down-btn" id="scrollDownBtn" aria-label="Scroll down">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-        </svg>
-    </a>
-
-    <!-- SECTION 1: HERO -->
+    <main>
+    <!-- HERO -->
     <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                KUHeS Church Finale Dinner · April 2027
-            </div>
-            <h1 class="hero-title">
-                <span class="title-line">Give to</span>
-                <span class="title-line title-gain">Gain</span>
-            </h1>
-            <p class="hero-subtitle">
-                They arrived as first-years with a calling and a lot of questions. Now our final-year students are clocking out of campus life and stepping into Malawi's hospitals, clinics and communities.
+        <div class="hero-text">
+            <h1 class="hero-title">Our finalists are clocking out.</h1>
+            <p class="hero-lede">
+                Four years of lectures, late nights and exam prayers are almost done. Help KUHeS Church send our final-year students off with a Finale Dinner they will remember. It happens in April 2027.
             </p>
-            <p class="hero-subtitle-secondary">
-                They deserve a farewell worth remembering.
-            </p>
-            <div class="hero-cta">
-                <a href="#give" class="cta-primary">
-                    <span>I Want to Give</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                </a>
+            <div class="hero-actions">
+                <a href="#give" class="btn btn-gold">Give toward the dinner</a>
+                <a href="#details" class="link-light">Where to send your gift</a>
             </div>
+        </div>
+        <svg class="hero-clock" viewBox="0 0 400 400" role="img" aria-label="A clock face with its hands moving to five o'clock, closing time">
+            <defs>
+                <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D9A93F" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#D9A93F" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="200" fill="url(#glow)"/>
+            <circle cx="200" cy="200" r="190" fill="none" stroke="#D9A93F" stroke-width="1.5"/>
+            <circle cx="200" cy="200" r="184" fill="none" stroke="#D9A93F" stroke-width="0.5" opacity="0.6"/>
+            <g stroke="#D9A93F" opacity="0.85">
+<line x1="200.00" y1="22.00" x2="200.00" y2="34.00" stroke-width="1.6"/>
+<line x1="218.61" y1="22.98" x2="217.98" y2="28.94" stroke-width="0.8"/>
+<line x1="237.01" y1="25.89" x2="235.76" y2="31.76" stroke-width="0.8"/>
+<line x1="255.01" y1="30.71" x2="253.15" y2="36.42" stroke-width="0.8"/>
+<line x1="272.40" y1="37.39" x2="269.96" y2="42.87" stroke-width="0.8"/>
+<line x1="289.00" y1="45.85" x2="283.00" y2="56.24" stroke-width="1.6"/>
+<line x1="304.63" y1="55.99" x2="301.10" y2="60.85" stroke-width="0.8"/>
+<line x1="319.11" y1="67.72" x2="315.09" y2="72.18" stroke-width="0.8"/>
+<line x1="332.28" y1="80.89" x2="327.82" y2="84.91" stroke-width="0.8"/>
+<line x1="344.01" y1="95.37" x2="339.15" y2="98.90" stroke-width="0.8"/>
+<line x1="354.15" y1="111.00" x2="343.76" y2="117.00" stroke-width="1.6"/>
+<line x1="362.61" y1="127.60" x2="357.13" y2="130.04" stroke-width="0.8"/>
+<line x1="369.29" y1="144.99" x2="363.58" y2="146.85" stroke-width="0.8"/>
+<line x1="374.11" y1="162.99" x2="368.24" y2="164.24" stroke-width="0.8"/>
+<line x1="377.02" y1="181.39" x2="371.06" y2="182.02" stroke-width="0.8"/>
+<line x1="378.00" y1="200.00" x2="366.00" y2="200.00" stroke-width="1.6"/>
+<line x1="377.02" y1="218.61" x2="371.06" y2="217.98" stroke-width="0.8"/>
+<line x1="374.11" y1="237.01" x2="368.24" y2="235.76" stroke-width="0.8"/>
+<line x1="369.29" y1="255.01" x2="363.58" y2="253.15" stroke-width="0.8"/>
+<line x1="362.61" y1="272.40" x2="357.13" y2="269.96" stroke-width="0.8"/>
+<line x1="354.15" y1="289.00" x2="343.76" y2="283.00" stroke-width="1.6"/>
+<line x1="344.01" y1="304.63" x2="339.15" y2="301.10" stroke-width="0.8"/>
+<line x1="332.28" y1="319.11" x2="327.82" y2="315.09" stroke-width="0.8"/>
+<line x1="319.11" y1="332.28" x2="315.09" y2="327.82" stroke-width="0.8"/>
+<line x1="304.63" y1="344.01" x2="301.10" y2="339.15" stroke-width="0.8"/>
+<line x1="289.00" y1="354.15" x2="283.00" y2="343.76" stroke-width="1.6"/>
+<line x1="272.40" y1="362.61" x2="269.96" y2="357.13" stroke-width="0.8"/>
+<line x1="255.01" y1="369.29" x2="253.15" y2="363.58" stroke-width="0.8"/>
+<line x1="237.01" y1="374.11" x2="235.76" y2="368.24" stroke-width="0.8"/>
+<line x1="218.61" y1="377.02" x2="217.98" y2="371.06" stroke-width="0.8"/>
+<line x1="200.00" y1="378.00" x2="200.00" y2="366.00" stroke-width="1.6"/>
+<line x1="181.39" y1="377.02" x2="182.02" y2="371.06" stroke-width="0.8"/>
+<line x1="162.99" y1="374.11" x2="164.24" y2="368.24" stroke-width="0.8"/>
+<line x1="144.99" y1="369.29" x2="146.85" y2="363.58" stroke-width="0.8"/>
+<line x1="127.60" y1="362.61" x2="130.04" y2="357.13" stroke-width="0.8"/>
+<line x1="111.00" y1="354.15" x2="117.00" y2="343.76" stroke-width="1.6"/>
+<line x1="95.37" y1="344.01" x2="98.90" y2="339.15" stroke-width="0.8"/>
+<line x1="80.89" y1="332.28" x2="84.91" y2="327.82" stroke-width="0.8"/>
+<line x1="67.72" y1="319.11" x2="72.18" y2="315.09" stroke-width="0.8"/>
+<line x1="55.99" y1="304.63" x2="60.85" y2="301.10" stroke-width="0.8"/>
+<line x1="45.85" y1="289.00" x2="56.24" y2="283.00" stroke-width="1.6"/>
+<line x1="37.39" y1="272.40" x2="42.87" y2="269.96" stroke-width="0.8"/>
+<line x1="30.71" y1="255.01" x2="36.42" y2="253.15" stroke-width="0.8"/>
+<line x1="25.89" y1="237.01" x2="31.76" y2="235.76" stroke-width="0.8"/>
+<line x1="22.98" y1="218.61" x2="28.94" y2="217.98" stroke-width="0.8"/>
+<line x1="22.00" y1="200.00" x2="34.00" y2="200.00" stroke-width="1.6"/>
+<line x1="22.98" y1="181.39" x2="28.94" y2="182.02" stroke-width="0.8"/>
+<line x1="25.89" y1="162.99" x2="31.76" y2="164.24" stroke-width="0.8"/>
+<line x1="30.71" y1="144.99" x2="36.42" y2="146.85" stroke-width="0.8"/>
+<line x1="37.39" y1="127.60" x2="42.87" y2="130.04" stroke-width="0.8"/>
+<line x1="45.85" y1="111.00" x2="56.24" y2="117.00" stroke-width="1.6"/>
+<line x1="55.99" y1="95.37" x2="60.85" y2="98.90" stroke-width="0.8"/>
+<line x1="67.72" y1="80.89" x2="72.18" y2="84.91" stroke-width="0.8"/>
+<line x1="80.89" y1="67.72" x2="84.91" y2="72.18" stroke-width="0.8"/>
+<line x1="95.37" y1="55.99" x2="98.90" y2="60.85" stroke-width="0.8"/>
+<line x1="111.00" y1="45.85" x2="117.00" y2="56.24" stroke-width="1.6"/>
+<line x1="127.60" y1="37.39" x2="130.04" y2="42.87" stroke-width="0.8"/>
+<line x1="144.99" y1="30.71" x2="146.85" y2="36.42" stroke-width="0.8"/>
+<line x1="162.99" y1="25.89" x2="164.24" y2="31.76" stroke-width="0.8"/>
+<line x1="181.39" y1="22.98" x2="182.02" y2="28.94" stroke-width="0.8"/>
+            </g>
+            <g class="clock-nums" fill="#F3E6C8" text-anchor="middle" dominant-baseline="central">
+<text x="200.00" y="58.00">XII</text>
+<text x="271.00" y="77.02">I</text>
+<text x="322.98" y="129.00">II</text>
+<text x="342.00" y="200.00">III</text>
+<text x="322.98" y="271.00">IV</text>
+<text x="271.00" y="322.98">V</text>
+<text x="200.00" y="342.00">VI</text>
+<text x="129.00" y="322.98">VII</text>
+<text x="77.02" y="271.00">VIII</text>
+<text x="58.00" y="200.00">IX</text>
+<text x="77.02" y="129.00">X</text>
+<text x="129.00" y="77.02">XI</text>
+            </g>
+            <g class="hand hand-hour"><line x1="200" y1="212" x2="200" y2="118" stroke="#D9A93F" stroke-width="7" stroke-linecap="round"/></g>
+            <g class="hand hand-minute"><line x1="200" y1="214" x2="200" y2="58" stroke="#F3E6C8" stroke-width="4" stroke-linecap="round"/></g>
+            <circle cx="200" cy="200" r="9" fill="#D9A93F"/>
+            <circle cx="200" cy="200" r="3" fill="#4A0F1E"/>
+        </svg>
+    </section>
+
+    <!-- THE DINNER -->
+    <section class="dinner" id="need">
+        <div class="wrap dinner-grid">
+            <div class="dinner-lead">
+                <h2 class="display">One evening to say thank you.</h2>
+            </div>
+            <div class="dinner-body">
+                <p>Before our final-year students leave KUHeS for Malawi's hospitals, clinics and communities, the church family wants to sit down with them one more time. Good food, worship, stories from four years, and a blessing for what comes next.</p>
+                <p>For many of them, it will be the last time we are all in one room on campus.</p>
+            </div>
+        </div>
+        <div class="wrap">
+            <h3 class="covers-title">What your gift covers</h3>
+            <dl class="covers">
+                <div><dt>Venue</dt><dd>A room worthy of the evening.</dd></div>
+                <div><dt>Meals</dt><dd>Food for everyone at the table.</dd></div>
+                <div><dt>Decor</dt><dd>Lights and details that make it feel like an occasion.</dd></div>
+                <div><dt>Sound and programme</dt><dd>The music, speeches and moments they will remember.</dd></div>
+            </dl>
         </div>
     </section>
 
-    <!-- SECTION 2: THE NEED -->
-    <section class="need" id="need">
-        <div class="section-header reveal">
-            <h2 class="section-title">The KUHeS Church Finale Dinner</h2>
-            <p class="section-subtitle">One evening to honour the students who finished the race.</p>
-        </div>
-        <div class="need-cards single">
-            <div class="need-card reveal">
-                <div class="card-glow"></div>
-                <div class="card-icon">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2l3 6.5 7 .9-5.1 4.9 1.3 7L12 17.8 5.8 21.3l1.3-7L2 9.4l7-.9z"/>
-                    </svg>
-                </div>
-                <h3 class="card-title">A Farewell for Our Finalists</h3>
-                <p class="card-body">
-                    Years of lectures, late nights and exam prayers have led to this. Before our final-year students walk out of KUHeS, the church family wants to stand and say: <em>"We saw you. We prayed for you. We are proud of you."</em>
-                </p>
-                <p class="card-body">
-                    The Finale Dinner is that moment: good food, worship, memories shared around the table, and a blessing sent with them into the next chapter. For many, it will be the last time the whole family sits together on campus.
-                </p>
-                <div class="card-needs">
-                    <span class="need-tag">Venue</span>
-                    <span class="need-tag">Meals</span>
-                    <span class="need-tag">Decor</span>
-                    <span class="need-tag">Sound &amp; Programme</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION: STORIES (testimonies, impact, videos, photos) — content lives in js/content.js -->
+    <!-- STORIES (testimonies, impact, videos, photos): content lives in js/content.js -->
     <section class="stories" id="stories" hidden>
-        <div class="section-header reveal">
-            <h2 class="section-title">Seeds Already Planted</h2>
-            <p class="section-subtitle">Last semester, giving like yours helped us host the Premed Welcoming Function and Conversations That Count. Here is what that looked like.</p>
-        </div>
+        <div class="wrap">
+            <div class="section-header">
+                <h2 class="display">What giving did last semester</h2>
+                <p class="section-sub">Gifts like yours helped us host the Premed Welcoming Function and Conversations That Count. Here is how it looked.</p>
+            </div>
 
-        <div class="stories-block" id="testimonyBlock" hidden>
-            <div class="testimony-track" id="testimonyTrack" role="region" aria-label="Student testimonies" tabindex="-1"></div>
-            <div class="testimony-controls" id="testimonyControls">
-                <button type="button" class="round-btn" id="testimonyPrev" aria-label="Previous testimony">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                </button>
-                <button type="button" class="round-btn" id="testimonyNext" aria-label="Next testimony">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
+            <div class="stories-block" id="testimonyBlock" hidden>
+                <div class="testimony-track" id="testimonyTrack" role="region" aria-label="Student testimonies" tabindex="-1"></div>
+                <div class="testimony-controls" id="testimonyControls">
+                    <button type="button" class="round-btn" id="testimonyPrev" aria-label="Previous testimony">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" class="round-btn" id="testimonyNext" aria-label="Next testimony">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stories-block" id="impactBlock" hidden>
+                <h3 class="block-title">What your giving made possible</h3>
+                <div class="impact-grid" id="impactGrid"></div>
+            </div>
+
+            <div class="stories-block" id="mediaBlock" hidden>
+                <h3 class="block-title">Watch and see</h3>
+                <div class="event-tabs" id="eventTabs" role="group" aria-label="Filter by event" hidden></div>
+                <div id="videoBlock" hidden><div class="video-grid" id="videoGrid"></div></div>
+                <div id="photoBlock" hidden><div class="photo-grid" id="photoGrid"></div></div>
             </div>
         </div>
+    </section>
 
-        <div class="stories-block" id="impactBlock" hidden>
-            <h3 class="block-title">What your giving made possible</h3>
-            <div class="impact-grid" id="impactGrid"></div>
-        </div>
-
-        <div class="stories-block" id="mediaBlock" hidden>
-            <h3 class="block-title">Watch &amp; see</h3>
-            <div class="event-tabs" id="eventTabs" role="group" aria-label="Filter by event" hidden></div>
-            <div id="videoBlock" hidden><div class="video-grid" id="videoGrid"></div></div>
-            <div id="photoBlock" hidden><div class="photo-grid" id="photoGrid"></div></div>
+    <!-- GIVE -->
+    <section class="give" id="give">
+        <div class="wrap">
+            <div class="section-header">
+                <h2 class="display">You decide the target.</h2>
+                <p class="section-sub">There is no fixed number. We are setting a table, and you choose what to put on it.</p>
+            </div>
+            <div class="amount-presets">
+                <button class="amount-btn" data-amount="2000">
+                    <span class="amt">K2,000</span>
+                    <span class="amt-note">A seat at the table for one finalist.</span>
+                </button>
+                <button class="amount-btn" data-amount="10000">
+                    <span class="amt">K10,000</span>
+                    <span class="amt-note">A table of friends breaking bread together.</span>
+                </button>
+                <button class="amount-btn" data-amount="20000">
+                    <span class="amt">K20,000</span>
+                    <span class="amt-note">The room itself: lights, decor, a space set apart.</span>
+                </button>
+                <button class="amount-btn" data-amount="50000">
+                    <span class="amt">K50,000</span>
+                    <span class="amt-note">A multiplier that turns a good dinner into one they talk about for years.</span>
+                </button>
+            </div>
+            <div class="custom-amount">
+                <label for="customAmount">Or give any amount that lifts your heart</label>
+                <div class="amount-input-wrapper">
+                    <span class="currency">K</span>
+                    <input type="number" id="customAmount" placeholder="0" min="0" step="any" inputmode="numeric">
+                </div>
+            </div>
+            <div class="amount-confirmation" id="amountConfirmation" aria-live="polite"></div>
         </div>
     </section>
+
+    <!-- SEND -->
+    <section class="details" id="details">
+        <div class="wrap details-grid">
+            <div class="details-intro">
+                <h2 class="display">Send your gift</h2>
+                <p class="section-sub">Tap Copy, then send from your bank or mobile money app.</p>
+            </div>
+            <div class="ledger">
+                <h3 class="ledger-group">Bank</h3>
+                <div class="ledger-row">
+                    <div class="l-name"><strong>Standard Bank</strong><span>Jayne Mkandawire</span></div>
+                    <code class="account-number">9100007091912</code>
+                    <button class="copy-btn" data-copy="9100007091912" aria-label="Copy Standard Bank account number"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                </div>
+                <div class="ledger-row">
+                    <div class="l-name"><strong>National Bank</strong><span>Jayne Mkandawire</span></div>
+                    <code class="account-number">1010702379</code>
+                    <button class="copy-btn" data-copy="1010702379" aria-label="Copy National Bank account number"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                </div>
+                <div class="ledger-row">
+                    <div class="l-name"><strong>FCB</strong><span>Joel Kaudzu</span></div>
+                    <code class="account-number">0009503060827</code>
+                    <button class="copy-btn" data-copy="0009503060827" aria-label="Copy FCB account number"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                </div>
+                <h3 class="ledger-group">Mobile money</h3>
+                <div class="ledger-row">
+                    <div class="l-name"><strong>Airtel Money</strong><span>Jayne Mkandawire</span></div>
+                    <code class="account-number">0987005744</code>
+                    <button class="copy-btn" data-copy="0987005744" aria-label="Copy Airtel Money number"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                </div>
+                <div class="ledger-row">
+                    <div class="l-name"><strong>TNM Mpamba</strong><span>Agness Mandah</span></div>
+                    <code class="account-number">0882603280</code>
+                    <button class="copy-btn" data-copy="0882603280" aria-label="Copy TNM Mpamba number"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message">Copied! Go with God.</span>
+        </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="promise" id="promise">
+        <div class="wrap promise-grid">
+            <div>
+                <h2 class="display light">Why we call it Give to Gain</h2>
+                <p class="promise-body">This isn't a transaction. It's a seed. When you give into this work, you're not just paying for a dinner. You're honouring a season, and standing with students who are about to move from learning medicine to practising it.</p>
+            </div>
+            <div>
+                <blockquote class="scripture">
+                    <p class="scripture-text">"Give, and it will be given to you. A good measure, pressed down, shaken together and running over, will be poured into your lap."</p>
+                    <footer class="scripture-ref">Luke 6:38</footer>
+                </blockquote>
+                <ul class="gains">
+                    <li>You helped send our finalists off with a celebration they will treasure.</li>
+                    <li>You honoured the healthcare professionals who will carry the light into Malawi's hospitals.</li>
+                    <li>No seed planted in faith returns empty.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVITE -->
+    <section class="invite" id="invite">
+        <div class="wrap invite-inner">
+            <h2 class="display">One seed starts a harvest.</h2>
+            <p class="section-sub">Three seeds become thirty. Share this page with someone who would want a place at that table.</p>
+            <div class="invite-actions">
+                <button class="btn btn-wine" id="shareBtn">Invite someone to give</button>
+                <button class="btn btn-outline" id="copyLinkBtn">Copy link</button>
+            </div>
+            <p class="invite-confirmation" id="inviteConfirmation" aria-live="polite"></p>
+        </div>
+    </section>
+    </main>
 
     <!-- Lightbox for videos and photos -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
@@ -185,230 +349,12 @@
         <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
 
-    <!-- SECTION 3: YOUR PART -->
-    <section class="give" id="give">
-        <div class="section-header reveal">
-            <h2 class="section-title">You Decide The Target</h2>
-            <p class="section-subtitle">We're not setting a number. We're setting a table.</p>
-        </div>
-        <div class="give-content">
-            <div class="give-text reveal">
-                <p>Some will give <strong>K2,000</strong> — a seat kept warm at the table for one graduating student.</p>
-                <p>Some will give <strong>K10,000</strong> — a table of friends breaking bread, laughing over four years of stories.</p>
-                <p>Some will give <strong>K20,000</strong> — the warmth of the room itself: lights, decor and a space set apart for celebration.</p>
-                <p class="give-emphasis">And <strong>K50,000</strong>? That's not just money. That's a multiplier. That turns a good dinner into one they'll talk about for years.</p>
-            </div>
-            <div class="give-interactive reveal">
-                <div class="amount-presets">
-                    <button class="amount-btn" data-amount="2000">K2,000</button>
-                    <button class="amount-btn" data-amount="10000">K10,000</button>
-                    <button class="amount-btn" data-amount="20000">K20,000</button>
-                </div>
-                <div class="custom-amount">
-                    <label for="customAmount">Or enter any amount that lifts your heart:</label>
-                    <div class="amount-input-wrapper">
-                        <span class="currency">K</span>
-                        <input type="number" id="customAmount" placeholder="Enter amount" min="0" step="any" inputmode="numeric">
-                    </div>
-                </div>
-                <div class="amount-confirmation" id="amountConfirmation" aria-live="polite"></div>
-            </div>
-        </div>
-        <div class="give-scroll-to-details reveal">
-            <a href="#details" class="cta-secondary">
-                <span>See Where to Send Your Gift</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 9l6 6 6-6"/>
-                </svg>
-            </a>
-        </div>
-    </section>
-
-    <!-- SECTION 4: THE DETAILS -->
-    <section class="details" id="details">
-        <div class="section-header reveal">
-            <h2 class="section-title">Send Your Gift Here</h2>
-        </div>
-        <div class="details-grid">
-            <div class="detail-card reveal">
-                <div class="bank-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="20" height="14" rx="2"/>
-                        <line x1="2" y1="10" x2="22" y2="10"/>
-                    </svg>
-                </div>
-                <span class="bank-name">Standard Bank</span>
-                <span class="account-name">Jayne Mkandawire</span>
-                <div class="account-number-wrapper">
-                    <code class="account-number">9100007091912</code>
-                    <button class="copy-btn" data-copy="9100007091912" aria-label="Copy account number">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-            </div>
-            <div class="detail-card reveal">
-                <div class="bank-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="20" height="14" rx="2"/>
-                        <line x1="2" y1="10" x2="22" y2="10"/>
-                    </svg>
-                </div>
-                <span class="bank-name">National Bank</span>
-                <span class="account-name">Jayne Mkandawire</span>
-                <div class="account-number-wrapper">
-                    <code class="account-number">1010702379</code>
-                    <button class="copy-btn" data-copy="1010702379" aria-label="Copy account number">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-            </div>
-            <div class="detail-card reveal">
-                <div class="bank-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="20" height="14" rx="2"/>
-                        <line x1="2" y1="10" x2="22" y2="10"/>
-                    </svg>
-                </div>
-                <span class="bank-name">FCB</span>
-                <span class="account-name">Joel Kaudzu</span>
-                <div class="account-number-wrapper">
-                    <code class="account-number">0009503060827</code>
-                    <button class="copy-btn" data-copy="0009503060827" aria-label="Copy account number">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-            </div>
-            <div class="detail-card reveal">
-                <div class="bank-icon mobile-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                        <line x1="12" y1="18" x2="12.01" y2="18"/>
-                    </svg>
-                </div>
-                <span class="bank-name">Airtel Money</span>
-                <span class="account-name">Jayne Mkandawire</span>
-                <div class="account-number-wrapper">
-                    <code class="account-number">0987005744</code>
-                    <button class="copy-btn" data-copy="0987005744" aria-label="Copy phone number">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-            </div>
-            <div class="detail-card reveal">
-                <div class="bank-icon mobile-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                        <line x1="12" y1="18" x2="12.01" y2="18"/>
-                    </svg>
-                </div>
-                <span class="bank-name">TNM Mpamba</span>
-                <span class="account-name">Agness Mandah</span>
-                <div class="account-number-wrapper">
-                    <code class="account-number">0882603280</code>
-                    <button class="copy-btn" data-copy="0882603280" aria-label="Copy phone number">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="toast" id="toast" role="status" aria-live="polite">
-            <span class="toast-icon">✓</span>
-            <span class="toast-message">Copied! Go with God.</span>
-        </div>
-    </section>
-
-    <!-- SECTION 5: THE PROMISE -->
-    <section class="promise" id="promise">
-        <div class="promise-inner reveal">
-            <h2 class="promise-title">Why We Call It <em>Give to Gain</em></h2>
-            <p class="promise-body">This isn't a transaction. It's a seed.</p>
-            <p class="promise-body">When you give into this work, you're not just paying for a dinner. You're honouring a season. You're standing with students who are about to pivot from learning medicine to practising it.</p>
-            <div class="scripture">
-                <p class="scripture-text">"Give, and it will be given to you. A good measure, pressed down, shaken together and running over, will be poured into your lap."</p>
-                <p class="scripture-ref">— Luke 6:38</p>
-            </div>
-            <p class="promise-body">We believe that promise still works. As you sow into these graduates, God is sowing into your own story — your peace, your provision, your place in His plan.</p>
-            <div class="promise-gains">
-                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Joy — you helped send our finalists off with a celebration they'll treasure</span></div>
-                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Legacy — you honoured the healthcare professionals who will carry the light into Malawi's hospitals</span></div>
-                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Harvest — no seed planted in faith returns empty</span></div>
-            </div>
-            <p class="promise-tagline"><strong>Give to Gain.</strong> It's not a slogan. It's a kingdom principle.</p>
-        </div>
-    </section>
-
-
-        <!-- SECTION: INVITE OTHERS -->
-    <section class="invite" id="invite">
-        <div class="invite-inner reveal">
-            <div class="invite-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="18" cy="5" r="3"/>
-                    <circle cx="6" cy="12" r="3"/>
-                    <circle cx="18" cy="19" r="3"/>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                </svg>
-            </div>
-            <h2 class="invite-title">One Seed Starts a Harvest</h2>
-            <p class="invite-body">
-                You've chosen to give. Now imagine if two more friends did the same. Three seeds become thirty. Thirty become a movement.
-            </p>
-            <p class="invite-body-secondary">
-                Share this page with someone whose heart beats for the same things yours does.
-            </p>
-            <div class="invite-actions">
-                <button class="share-btn" id="shareBtn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-                        <polyline points="16 6 12 2 8 6"/>
-                        <line x1="12" y1="2" x2="12" y2="15"/>
-                    </svg>
-                    <span>Invite Someone to Give</span>
-                </button>
-                <button class="copy-link-btn" id="copyLinkBtn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                    </svg>
-                    <span>Copy Link</span>
-                </button>
-            </div>
-            <p class="invite-confirmation" id="inviteConfirmation" aria-live="polite"></p>
-        </div>
-    </section>
-
-    <!-- SECTION 6: FOOTER -->
     <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-logo">
-                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img" width="50" height="50" loading="lazy">
-            </div>
+        <div class="wrap footer-inner">
+            <img src="assets/logo.png" alt="KUHeS Church" class="logo-img" width="56" height="56" loading="lazy">
             <p class="footer-endorsement">This campaign is run by the KUHeS Church community, under the leadership of our chaplaincy and student body. Every Kwacha is accounted for, stewarded with integrity, and poured directly into this dinner.</p>
-            <div class="footer-links">
-                <span>For questions or to give in person, reach us at <a href="tel:+265987005744">+265 987 005 744</a></span>
-            </div>
-            <p class="footer-credit">Site crafted by Canvas team — skills offered as worship. <em>Soli Deo gloria.</em></p>
+            <p class="footer-links">Questions, or want to give in person? Call <a href="tel:+265987005744">+265 987 005 744</a></p>
+            <p class="footer-credit">Site crafted by Canvas team, skills offered as worship. <em>Soli Deo gloria.</em></p>
         </div>
     </footer>
 
