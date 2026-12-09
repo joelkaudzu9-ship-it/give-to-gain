@@ -511,6 +511,11 @@ section {
     margin: 0 auto;
 }
 
+.need-cards.single {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+}
+
 .need-card {
     background: var(--bg-card);
     border: 1px solid rgba(255, 255, 255, 0.06);

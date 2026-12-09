@@ -630,7 +630,7 @@ function initShareButtons() {
 
     const pageUrl = window.location.href;
     const shareTitle = 'Give to Gain — KUHeS Church';
-    const shareText = 'Help create a warm, impactful first experience for students at KUHeS. Give what lifts your heart.';
+    const shareText = 'Help us give KUHeS Church\'s final-year students a farewell they will never forget. Give what lifts your heart.';
 
     function showConfirmation(message) {
         if (!confirmation) return;
