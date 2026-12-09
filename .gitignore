@@ -1,7 +1,7 @@
 .DS_Store
+Thumbs.db
 node_modules/
 .vscode/
 *.log
 .env
-# Local Netlify folder
 .netlify

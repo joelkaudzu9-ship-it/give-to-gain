@@ -1,55 +1,55 @@
 /* ============================================
    GIVE TO GAIN — Service Worker
-   Offline caching for slow networks
+   Network-first with offline fallback.
+   Bump CACHE_NAME when you change cached files' structure.
    ============================================ */
 
-const CACHE_NAME = 'give-to-gain-v1';
-const ASSETS_TO_CACHE = [
-    '/',
-    '/index.html',
-    '/css/style.css',
-    '/js/main.js',
-    '/assets/logo.svg'
+const CACHE_NAME = 'give-to-gain-v2';
+const CORE = [
+    './',
+    'index.html',
+    'css/style.css',
+    'js/content.js',
+    'js/main.js',
+    'js/stories.js',
+    'assets/logo.png',
+    'favicon.svg'
 ];
 
-// Install — cache critical assets
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(ASSETS_TO_CACHE);
-        }).then(() => self.skipWaiting())
+        caches.open(CACHE_NAME)
+            // add one by one so a single missing file can't break install
+            .then((cache) => Promise.all(CORE.map((url) => cache.add(url).catch(() => {}))))
+            .then(() => self.skipWaiting())
     );
 });
 
-// Activate — clean old caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cache) => {
-                    if (cache !== CACHE_NAME) {
-                        return caches.delete(cache);
-                    }
-                })
-            );
-        }).then(() => self.clients.claim())
+        caches.keys()
+            .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+            .then(() => self.clients.claim())
     );
 });
 
-// Fetch — network first, fallback to cache
 self.addEventListener('fetch', (event) => {
+    const req = event.request;
+    const url = new URL(req.url);
+
+    // Only handle same-origin GETs; never touch YouTube, fonts, or video range requests
+    if (req.method !== 'GET' || url.origin !== self.location.origin || req.headers.has('range')) return;
+    if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return;
+
     event.respondWith(
-        fetch(event.request)
+        fetch(req)
             .then((response) => {
-                // Cache the fresh response
-                const responseClone = response.clone();
-                caches.open(CACHE_NAME).then((cache) => {
-                    cache.put(event.request, responseClone);
-                });
+                if (response.ok) {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                }
                 return response;
             })
-            .catch(() => {
-                return caches.match(event.request);
-            })
+            .catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
     );
 });

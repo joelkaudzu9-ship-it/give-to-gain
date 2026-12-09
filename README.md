@@ -1,57 +1,54 @@
-```markdown
-#README.md`
+# Give to Gain — KUHeS Church
 
-```markdown
-# Give to Gain — KUHeS Church Give to Gain — KUHeS Church 2025
+A static landing page for the KUHeS Church "Give to Gain" fundraising campaign. No build step, no dependencies: open `index.html` in a browser.
 
-A premium static landing page for the KUHeS Church "Give to Gain" fundraising campaign. Built to serve the Premed Welcome Function and Conversations That Count events, opening 16th June 2025.
+## Adding testimonies, videos and photos
 
-## 🚀 Quick Start
+Everything lives in **one file: `js/content.js`**. Fill in the lists; anything left empty is hidden, and the "Stories" nav link only appears once there is content.
 
-1. Place your `logo.svg` in the `assets/` folder
-2. Open `index.html` in a browser — that's it. No build step, no dependencies.
+| Block | What to add |
+| --- | --- |
+| `impact` | Real highlights of what past giving financed (figure, title, one line of detail) |
+| `testimonies` | Quote, name, year, event, optional `video` link. Only with the student's permission |
+| `videos` | Paste a YouTube link. Add `&t=95` to start at 1:35 and `end: 240` to stop at 4:00, so one long recording becomes several clips. Or use your own file in `assets/videos/` |
+| `photos` | JPGs in `assets/gallery/` (about 1600px wide), listed with a caption and event |
 
-## 🌐 Deploy
+Tabs to filter by event (Premed Welcoming Function / Conversations That Count) appear automatically when more than one event is used.
 
-Push to GitHub and deploy instantly via:
-- **Netlify** (recommended): Drag the folder onto Netlify Drop
- 2025
+**Preview with sample content:** open the site with `?demo=1` (for example `index.html?demo=1`). Sample items are labelled SAMPLE and disappear as soon as you add real ones.
 
-A premium static landing page for the KUHeS Church "Give to Gain" fundraising campaign. Built to serve the Premed Welcome Function and Conversations That Count events, opening 16th June 2025.
+**Slow networks:** YouTube videos load only when tapped (a thumbnail is shown first), and photos load lazily, so the page stays light on mobile data. Keep your own video clips small (about 20 MB or less, MP4/H.264).
 
-## 🚀 Quick Start
+## Before going live — checklist
 
-1. Place your `logo.svg` in the `assets/` folder
-2. Open `index.html` in a browser — that's it. No build step, no dependencies.
+- Update the hero badge text in `index.html` (`hero-badge`) with the real dates for this campaign.
+- Update the account names and numbers in the "Send Your Gift Here" section if they changed.
+- If the site is not at `give-to-gain.netlify.app`, update the `og:image` and `twitter:image` URLs in `index.html`.
 
-## 🌐 Deploy
+## Deploy
 
-Push to GitHub and deploy instantly via:
-- **Netlify** (recommended): Drag the folder onto Netlify Drop
-- **GitHub Pages**: Enable in repo Settings > Pages
-- **Vercel**: Import repo, done
+Push to GitHub and deploy with Netlify (drag the folder onto Netlify Drop), GitHub Pages, or Vercel.
 
-## 🎨 Design System
+## Project structure
 
-- **Background**: Deep charcoal (#0a0a0f) to #14141a
-- **Accent**: Flame gradient (#F97316 → #EF4444 → #FACC15) inspired by the KUHeS Church logo
-- **Typography**: Inter (sans-serif- **GitHub Pages**: Enable in repo Settings > Pages
-- **Vercel**: Import repo, done
+```
+index.html        page markup
+css/style.css     all styles
+js/main.js        particles, scroll effects, giving prompts, copy buttons, share
+js/content.js     YOUR CONTENT: testimonies, impact, videos, photos
+js/stories.js     renders the stories section and the video/photo viewer
+sw.js             offline fallback service worker
+assets/           logo, hero and social images; gallery/ and videos/ for your media
+```
 
-## 🎨 Design System
+## Design system
 
-- **Background**: Deep charcoal (#0a0a0f) to #14141a
-- **Accent**: Flame gradient (#F97316 → #EF4444 → #FACC15) inspired by the KUHeS Church logo
-- **Typography**: Inter (sans-serif body) + Playfair Display ( body) + Playfair Display (display headings)
-- **Animationdisplay headings)
-- **Animation**: Subt**: Subtle particle ember system,le particle ember system, scroll-triggered reveals scroll-triggered reveals, interactive, interactive giving prompts
+- Background: deep charcoal (#0a0a0f to #14141a)
+- Accent: flame gradient (#F97316, #EF4444, #FACC15), from the KUHeS Church logo
+- Type: Inter (body) and Playfair Display (headings)
 
-## 💝 giving prompts
+## Philosophy
 
-## 💝 Philosophy
-
-No Philosophy
-
-No hard hard fundraising target. Givers choose their own seed amount, then send via the payment channels listed. Every Kwacha stewarded with integrity.
+No hard fundraising target. Givers choose their own seed amount, then send it through the channels listed. Every Kwacha stewarded with integrity.
 
 *Soli Deo gloria.*

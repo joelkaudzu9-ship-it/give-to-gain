@@ -2,30 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Give to Gain — KUHeS Church 2026. Help us create a warm, impactful first experience for every student walking through KUHeS this year.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Give to Gain — KUHeS Church. Help us create a warm, impactful first experience for every student walking through KUHeS.">
     
     <!-- Open Graph / Social Preview -->
-    <meta property="og:title" content="Give to Gain — KUHeS Church 2026">
+    <meta property="og:title" content="Give to Gain — KUHeS Church">
     <meta property="og:description" content="Two events. One mission. Countless lives touched. Give what lifts your heart.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://give-to-gain.netlify.app/assets/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Give to Gain - KUHeS Church 2026 campaign">
+    <meta property="og:image:alt" content="Give to Gain - KUHeS Church campaign">
     <meta property="og:site_name" content="KUHeS Church">
     <meta property="og:locale" content="en_MW">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Give to Gain — KUHeS Church 2026">
+    <meta name="twitter:title" content="Give to Gain — KUHeS Church">
     <meta name="twitter:description" content="Two events. One mission. Countless lives touched. Give what lifts your heart.">
     <meta name="twitter:image" content="https://give-to-gain.netlify.app/assets/og-image.jpg">
-    <meta name="twitter:image:alt" content="Give to Gain - KUHeS Church 2026 campaign">
+    <meta name="twitter:image:alt" content="Give to Gain - KUHeS Church campaign">
     
     <meta name="theme-color" content="#0f0f14">
-    <title>Give to Gain | KUHeS Church 2026</title>
+    <title>Give to Gain | KUHeS Church</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -33,7 +35,7 @@
 </head>
 <body>
     <!-- Particle Canvas -->
-    <canvas id="particleCanvas"></canvas>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
     <!-- Hero Background Image (faded) -->
     <div class="hero-bg-image" id="heroBgImage"></div>
@@ -42,15 +44,16 @@
     <nav class="nav" id="navbar">
         <div class="nav-inner">
             <a href="#hero" class="nav-logo">
-                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img">
+                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img" width="40" height="40">
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="#need">The Need</a>
+                <a href="#stories" data-needs-stories hidden>Stories</a>
                 <a href="#give">Give</a>
                 <a href="#details">Send</a>
                 <a href="#promise">Promise</a>
             </div>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -80,7 +83,7 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
-                Doors Open 16th June 2026
+                Give to Gain is open again
             </div>
             <h1 class="hero-title">
                 <span class="title-line">Give to</span>
@@ -161,6 +164,53 @@
         </div>
     </section>
 
+    <!-- SECTION: STORIES (testimonies, impact, videos, photos) — content lives in js/content.js -->
+    <section class="stories" id="stories" hidden>
+        <div class="section-header reveal">
+            <h2 class="section-title">Seeds Already Planted</h2>
+            <p class="section-subtitle">Hear it from the students whose first days at KUHeS were changed by your giving.</p>
+        </div>
+
+        <div class="stories-block" id="testimonyBlock" hidden>
+            <div class="testimony-track" id="testimonyTrack" role="region" aria-label="Student testimonies" tabindex="-1"></div>
+            <div class="testimony-controls" id="testimonyControls">
+                <button type="button" class="round-btn" id="testimonyPrev" aria-label="Previous testimony">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="round-btn" id="testimonyNext" aria-label="Next testimony">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="stories-block" id="impactBlock" hidden>
+            <h3 class="block-title">What your giving made possible</h3>
+            <div class="impact-grid" id="impactGrid"></div>
+        </div>
+
+        <div class="stories-block" id="mediaBlock" hidden>
+            <h3 class="block-title">Watch &amp; see</h3>
+            <div class="event-tabs" id="eventTabs" role="group" aria-label="Filter by event" hidden></div>
+            <div id="videoBlock" hidden><div class="video-grid" id="videoGrid"></div></div>
+            <div id="photoBlock" hidden><div class="photo-grid" id="photoGrid"></div></div>
+        </div>
+    </section>
+
+    <!-- Lightbox for videos and photos -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+        <button type="button" class="lb-btn lb-close" id="lightboxClose" aria-label="Close">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-prev" id="lightboxPrev" aria-label="Previous photo" hidden>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-next" id="lightboxNext" aria-label="Next photo" hidden>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="lightbox-stage" id="lightboxStage"></div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
     <!-- SECTION 3: YOUR PART -->
     <section class="give" id="give">
         <div class="section-header reveal">
@@ -187,7 +237,7 @@
                         <input type="number" id="customAmount" placeholder="Enter amount" min="0" step="any" inputmode="numeric">
                     </div>
                 </div>
-                <div class="amount-confirmation" id="amountConfirmation"></div>
+                <div class="amount-confirmation" id="amountConfirmation" aria-live="polite"></div>
             </div>
         </div>
         <div class="give-scroll-to-details reveal">
@@ -307,7 +357,7 @@
                 </div>
             </div>
         </div>
-        <div class="toast" id="toast">
+        <div class="toast" id="toast" role="status" aria-live="polite">
             <span class="toast-icon">✓</span>
             <span class="toast-message">Copied! Go with God.</span>
         </div>
@@ -325,9 +375,9 @@
             </div>
             <p class="promise-body">We believe that promise still works. As you sow into these students, God is sowing into your own story — your peace, your provision, your place in His plan.</p>
             <div class="promise-gains">
-                <div class="gain-item"><span class="gain-icon"></span><span>Joy — you made someone's first day feel like home</span></div>
-                <div class="gain-item"><span class="gain-icon"></span><span>Legacy — you invested in a healthcare professional who will carry the light into Malawi's hospitals</span></div>
-                <div class="gain-item"><span class="gain-icon"></span><span>Harvest — no seed planted in faith returns empty</span></div>
+                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Joy — you made someone's first day feel like home</span></div>
+                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Legacy — you invested in a healthcare professional who will carry the light into Malawi's hospitals</span></div>
+                <div class="gain-item"><span class="gain-icon" aria-hidden="true">✦</span><span>Harvest — no seed planted in faith returns empty</span></div>
             </div>
             <p class="promise-tagline"><strong>Give to Gain.</strong> It's not a slogan. It's a kingdom principle.</p>
         </div>
@@ -370,7 +420,7 @@
                     <span>Copy Link</span>
                 </button>
             </div>
-            <p class="invite-confirmation" id="inviteConfirmation"></p>
+            <p class="invite-confirmation" id="inviteConfirmation" aria-live="polite"></p>
         </div>
     </section>
 
@@ -378,7 +428,7 @@
     <footer class="footer">
         <div class="footer-inner">
             <div class="footer-logo">
-                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img">
+                <img src="assets/logo.png" alt="KUHeS Church" class="logo-img" width="50" height="50" loading="lazy">
             </div>
             <p class="footer-endorsement">This campaign is run by the KUHeS Church community, under the leadership of our chaplaincy and student body. Every Kwacha is accounted for, stewarded with integrity, and poured directly into these events.</p>
             <div class="footer-links">
@@ -388,6 +438,8 @@
         </div>
     </footer>
 
+    <script src="js/content.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/stories.js"></script>
 </body>
 </html>

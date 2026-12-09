@@ -1,5 +1,5 @@
 /* ============================================
-   GIVE TO GAIN — KUHeS CHURCH 2025
+   GIVE TO GAIN — KUHeS CHURCH
    Premium Interactions v2
    ============================================ */
 
@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initHeroParallax();
     initHeroBackground();
+    registerServiceWorker();
     logBrand();
 });
 
@@ -25,6 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function initParticles() {
     const canvas = document.getElementById('particleCanvas');
     if (!canvas) return;
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.style.display = 'none';
+        return;
+    }
 
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -242,6 +248,7 @@ function initMobileMenu() {
 
     function openMenu() {
         hamburger.classList.add('active');
+        hamburger.setAttribute('aria-expanded', 'true');
         navLinks.classList.add('active');
         if (overlay) overlay.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -249,6 +256,7 @@ function initMobileMenu() {
 
     function closeMenu() {
         hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
         navLinks.classList.remove('active');
         if (overlay) overlay.classList.remove('active');
         document.body.style.overflow = '';
@@ -365,9 +373,9 @@ function initAmountInteraction() {
 
     if (!amountBtns.length && !customInput) return;
 
-    function showConfirmation(amount) {
+    function showConfirmation(amount, scroll = true) {
         if (!confirmationDiv) return;
-        const numAmount = parseInt(amount);
+        const numAmount = parseInt(String(amount).replace(/[,\s]/g, ''), 10);
         if (isNaN(numAmount) || numAmount <= 0) return;
 
         const formatted = numAmount.toLocaleString('en-US');
@@ -385,6 +393,7 @@ function initAmountInteraction() {
 
         confirmationDiv.innerHTML = `<div class="confirmation-message">${message}</div>`;
 
+        if (!scroll) return;
         setTimeout(() => {
             const yOffset = -80;
             const y = confirmationDiv.getBoundingClientRect().top + window.pageYOffset + yOffset;
@@ -426,15 +435,17 @@ function initAmountInteraction() {
             clearTimeout(debounceTimer);
             const amount = customInput.value;
             if (amount && parseInt(amount) > 0) {
-                showConfirmation(amount);
+                showConfirmation(amount, false);
             }
         });
 
         // Prevent non-numeric paste
         customInput.addEventListener('paste', (e) => {
-            const pastedData = e.clipboardData?.getData('text') || '';
-            if (!/^\d+$/.test(pastedData)) {
-                e.preventDefault();
+            const pastedData = (e.clipboardData?.getData('text') || '').replace(/[,\s]/g, '').replace(/^K/i, '');
+            e.preventDefault();
+            if (/^\d+$/.test(pastedData)) {
+                customInput.value = pastedData;
+                customInput.dispatchEvent(new Event('input'));
             }
         });
     }
@@ -553,8 +564,8 @@ function initHeroParallax() {
         const scrollY = window.scrollY;
         const heroHeight = heroSection.offsetHeight;
 
-        if (scrollY <= heroHeight) {
-            const progress = scrollY / heroHeight;
+        {
+            const progress = Math.min(scrollY / heroHeight, 1);
             const opacity = 1 - progress * 1.2;
             const translateY = scrollY * 0.2;
             heroContent.style.opacity = Math.max(0, opacity);
@@ -618,7 +629,7 @@ function initShareButtons() {
     const confirmation = document.getElementById('inviteConfirmation');
 
     const pageUrl = window.location.href;
-    const shareTitle = 'Give to Gain — KUHeS Church 2025';
+    const shareTitle = 'Give to Gain — KUHeS Church';
     const shareText = 'Help create a warm, impactful first experience for students at KUHeS. Give what lifts your heart.';
 
     function showConfirmation(message) {
@@ -659,7 +670,8 @@ function initShareButtons() {
     }
 
     function fallbackCopy() {
-        navigator.clipboard.writeText(pageUrl).then(() => {
+        const write = navigator.clipboard ? navigator.clipboard.writeText(pageUrl) : Promise.reject();
+        write.then(() => {
             showConfirmation('Link copied! Share it anywhere ✨');
         }).catch(() => {
             // Final fallback
@@ -694,10 +706,21 @@ document.addEventListener('keydown', (e) => {
    ============================================ */
 function logBrand() {
     console.log(
-        '%c Give to Gain %c KUHeS Church 2025 %c 🕊️',
+        '%c Give to Gain %c KUHeS Church %c 🕊️',
         'background: #F97316; color: #000; padding: 4px 8px; font-weight: bold; border-radius: 4px 0 0 4px;',
         'background: #0f0f14; color: #fff; padding: 4px 8px; border-radius: 0 4px 4px 0;',
         'font-size: 16px;'
     );
     console.log('%cSite crafted as worship. Soli Deo gloria.', 'color: #b0b0b8; font-style: italic;');
+}
+
+/* ============================================
+   SERVICE WORKER (offline fallback on slow networks)
+   ============================================ */
+function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
 }
