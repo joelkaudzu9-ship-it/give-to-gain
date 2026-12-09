@@ -36,6 +36,12 @@ window.GTG_CONTENT = {
        { title: 'Highlights', event: 'Conversations That Count',
          src: 'assets/videos/highlights.mp4', poster: 'assets/videos/highlights.jpg' } */
     videos: [
+        { title: 'Shammah Vocals live', event: 'Premed Welcoming Function',
+          src: 'assets/videos/premed-welcome-1.mp4', poster: 'assets/videos/premed-welcome-1.jpg' },
+        { title: 'On stage with Shammah Vocals', event: 'Premed Welcoming Function',
+          src: 'assets/videos/premed-welcome-2.mp4', poster: 'assets/videos/premed-welcome-2.jpg' },
+        { title: 'Hands up in the crowd', event: 'Premed Welcoming Function',
+          src: 'assets/videos/premed-welcome-3.mp4', poster: 'assets/videos/premed-welcome-3.jpg' }
     ],
 
     /* ---------- PHOTOS ----------
